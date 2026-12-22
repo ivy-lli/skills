@@ -1,6 +1,6 @@
 ---
 name: ivy-pnpm-fix-transient-cve
-description: 'Check ivy pnpm repositories for open CVEs in transient dependencies on master, release/12, and release/10 worktrees, apply safe audit fixes, validate results, and open PRs only when real dependency changes are introduced.'
+description: 'Check ivy pnpm repositories for open CVEs in transient dependencies on main, release/12, and release/10 worktrees, apply safe audit fixes, validate results, and open PRs only when real dependency changes are introduced.'
 argument-hint: 'Optional: run on all default ivy pnpm repos or a provided subset of absolute repo paths'
 ---
 
@@ -8,46 +8,46 @@ argument-hint: 'Optional: run on all default ivy pnpm repos or a provided subset
 
 ## When To Use
 - You need to scan ivy pnpm repositories for vulnerable transient dependencies that Renovate may not auto-upgrade.
-- You need to scan ivy pnpm repositories on `master`, `release/12`, or `release/10` worktrees.
+- You need to scan ivy pnpm repositories on `main`, `release/12`, or `release/10` worktrees.
 - You want a repeatable, low-risk flow that preserves local work and only proposes focused dependency updates.
 - You need standardized per-repo reporting and PR creation when fixes are applied.
 
 ## Repositories
 Each repository has a branch-based working directory structure.
 
-Default `master` repositories use the `-master/` subfolder:
-- `/Users/lli/GitWorkspace/case-map-editor/case-map-editor-master/`
-- `/Users/lli/GitWorkspace/cms-editor/cms-editor-master/`
-- `/Users/lli/GitWorkspace/database-editor/database-editor-master/`
-- `/Users/lli/GitWorkspace/dataclass-editor/dataclass-editor-master/`
-- `/Users/lli/GitWorkspace/form-editor/form-editor-master/`
-- `/Users/lli/GitWorkspace/persistence-editor/persistence-editor-master/`
-- `/Users/lli/GitWorkspace/process-editor/process-editor-master/`
-- `/Users/lli/GitWorkspace/primefaces-themes/primefaces-themes-master/`
-- `/Users/lli/GitWorkspace/restclient-editor/restclient-editor-master/`
-- `/Users/lli/GitWorkspace/role-editor/role-editor-master/`
-- `/Users/lli/GitWorkspace/ui-components/ui-components-master/`
-- `/Users/lli/GitWorkspace/user-editor/user-editor-master/`
-- `/Users/lli/GitWorkspace/variable-editor/variable-editor-master/`
-- `/Users/lli/GitWorkspace/vscode-designer/master/`
-- `/Users/lli/GitWorkspace/webservice-editor/webservice-editor-master/`
-- `/Users/lli/GitWorkspace/monaco-yaml-ivy/`
-- `/Users/lli/GitWorkspace/swagger-ui-ivy/`
-- `/Users/lli/GitWorkspace/dev.axonivy.com/frontend`
-- `/Users/lli/GitWorkspace/market.axonivy.com/frontend`
+Default `main` repositories are checked out directly under `dev/`:
+- `/Users/lli/GitWorkspace/dev/case-map-editor/`
+- `/Users/lli/GitWorkspace/dev/cms-editor/`
+- `/Users/lli/GitWorkspace/dev/database-editor/`
+- `/Users/lli/GitWorkspace/dev/dataclass-editor/`
+- `/Users/lli/GitWorkspace/dev/form-editor/`
+- `/Users/lli/GitWorkspace/dev/persistence-editor/`
+- `/Users/lli/GitWorkspace/dev/process-editor/`
+- `/Users/lli/GitWorkspace/dev/primefaces-themes/`
+- `/Users/lli/GitWorkspace/dev/restclient-editor/`
+- `/Users/lli/GitWorkspace/dev/role-editor/`
+- `/Users/lli/GitWorkspace/dev/ui-components/`
+- `/Users/lli/GitWorkspace/dev/user-editor/`
+- `/Users/lli/GitWorkspace/dev/variable-editor/`
+- `/Users/lli/GitWorkspace/dev/vscode-designer/`
+- `/Users/lli/GitWorkspace/dev/webservice-editor/`
+- `/Users/lli/GitWorkspace/dev/monaco-yaml-ivy/`
+- `/Users/lli/GitWorkspace/dev/swagger-ui-ivy/`
+- `/Users/lli/GitWorkspace/dev/dev.axonivy.com/frontend/`
+- `/Users/lli/GitWorkspace/dev/market.axonivy.com/frontend/`
 
-Default `release/12` repositories currently available in local `-12/` worktrees are:
-- `/Users/lli/GitWorkspace/dataclass-editor/dataclass-editor-12/`
-- `/Users/lli/GitWorkspace/form-editor/form-editor-12/`
-- `/Users/lli/GitWorkspace/primefaces-themes/primefaces-themes-12/`
-- `/Users/lli/GitWorkspace/process-editor/process-editor-12/`
-- `/Users/lli/GitWorkspace/ui-components/ui-components-12/`
-- `/Users/lli/GitWorkspace/variable-editor/variable-editor-12/`
-- `/Users/lli/GitWorkspace/neo/neo-12/`
+Default `release/12` repositories currently available under `r12/` are:
+- `/Users/lli/GitWorkspace/r12/dataclass-editor/`
+- `/Users/lli/GitWorkspace/r12/form-editor/`
+- `/Users/lli/GitWorkspace/r12/primefaces-themes/`
+- `/Users/lli/GitWorkspace/r12/process-editor/`
+- `/Users/lli/GitWorkspace/r12/ui-components/`
+- `/Users/lli/GitWorkspace/r12/variable-editor/`
+- `/Users/lli/GitWorkspace/r12/neo/`
 
-Default `release/10` repositories currently available in local `-10/` worktrees are:
-- `/Users/lli/GitWorkspace/primefaces-themes/primefaces-themes-10/`
-- `/Users/lli/GitWorkspace/process-editor/process-editor-10/`
+Default `release/10` repositories currently available under `r10/` are:
+- `/Users/lli/GitWorkspace/r10/primefaces-themes/`
+- `/Users/lli/GitWorkspace/r10/process-editor/`
 
 If the user supplies additional repository paths and a target branch-specific working directory is missing, skip that repository and report it as `not found`.
 
@@ -66,12 +66,12 @@ If the user supplies additional repository paths and a target branch-specific wo
 ## Procedure
 Run the following for each target repository's branch-specific working directory.
 
-1. Enter the branch working directory (e.g., `<repo>-master/`).
+1. Enter the branch working directory (e.g., `/Users/lli/GitWorkspace/dev/ui-components/` for `main` or `/Users/lli/GitWorkspace/r12/ui-components/` for `release/12`).
    - Confirm this is a valid git repository with `git status`.
   - Determine the intended base branch from the working-directory context.
-  - For `*-master/` folders, the intended branch is `master`.
-  - For `*-12/` folders, the intended branch is `release/12`.
-  - For `*-10/` folders, the intended branch is `release/10`.
+  - For repositories under `dev/`, the intended branch is `main`.
+  - For repositories under `r12/`, the intended branch is `release/12`.
+  - For repositories under `r10/`, the intended branch is `release/10`.
    - Verify the current branch matches the intended base branch before continuing. Do not use some other currently checked out feature branch just because it is active.
    - If the current branch does not match the intended base branch and the worktree is clean, switch to the intended base branch first.
    - If the current branch does not match and switching branches is blocked by local changes, stop and ask the user how to handle them.
@@ -107,11 +107,11 @@ Run the following for each target repository's branch-specific working directory
    - If no relevant changes exist, do not open a branch/PR.
    - If relevant changes exist (within the branch-specific working directory):
      - Create a new branch named like `chore/pnpm-audit-fix-transient-cve-<branch-token>-<date>`.
-      - Use `master`, `release-12`, or `release-10` as the `<branch-token>` so branch names stay unique across worktrees.
+      - Use `main`, `release-12`, or `release-10` as the `<branch-token>` so branch names stay unique across worktrees.
       - Commit with a clear message describing audit-driven dependency updates.
       - Push branch and open one draft PR per repository working directory:
         - `git push -u origin <branch-name>`
-        - Detect the current branch from the folder context (for example `master` for `<repo>-master/`, `release/12` for `<repo>-12/`, or `release/10` for `<repo>-10/`)
+        - Detect the current branch from the folder context (for example `main` for repositories under `dev/`, `release/12` for repositories under `r12/`, or `release/10` for repositories under `r10/`).
         - `gh pr create --draft --base <current-branch> --head <branch-name> --title "chore: pnpm audit fix transient CVEs" --body "<summary>"`
       - After the PR is created successfully, switch back to the default branch for that working directory and delete the temporary local branch:
         - `git checkout <current-branch>`
@@ -150,7 +150,7 @@ Run the following for each target repository's branch-specific working directory
 
 ## Output Format
 Return a compact table with one row per repository and these columns:
-- repository (with branch suffix, for example `ui-components-master`, `ui-components-12`, or `process-editor-10`)
+- repository (with branch suffix, for example `ui-components-main`, `ui-components-12`, or `process-editor-10`)
 - git status (valid repo / not found / error)
 - dirty worktree handled (yes/no + action)
 - pre-fix CVE count
